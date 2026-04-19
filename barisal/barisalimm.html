@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>İrem, özür dilerim</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+
+    background: url("irem.jpg") no-repeat center center/cover;
+}
+
+/* Blur + karartma efekti */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(6px);
+    background: rgba(0,0,0,0.4);
+}
+
+/* Ana içerik */
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+}
+
+h1 {
+    font-size: 45px;
+}
+
+p {
+    font-size: 22px;
+}
+
+/* Butonlar */
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    margin: 15px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background-color: #4CAF50;
+    color: white;
+}
+
+#noBtn {
+    background-color: #f44336;
+    color: white;
+    position: absolute;
+}
+
+/* Kalp animasyonu */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: floatUp 3s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-800px);
+        opacity: 0;
+    }
+}
+
+/* Alt mesaj */
+#messageBox {
+    margin-top: 20px;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <h1>İrem, özür dilerim 💔</h1>
+    <p>Seni kırdıysam gerçekten çok üzgünüm...<br>Barışalım mı? 🥺</p>
+
+    <button id="yesBtn" onclick="yesClicked()">Evet ❤️</button>
+    <button id="noBtn" onmouseover="moveButton()">Hayır 😢</button>
+
+    <div id="messageBox"></div>
+</div>
+
+<!-- Müzik -->
+<audio id="music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// EVET TIKLANINCA
+function yesClicked() {
+    document.body.innerHTML = `
+        <h1 style="color:white;text-align:center;margin-top:20%;">Yaşasın! 🎉</h1>
+        <p style="color:white;text-align:center;font-size:25px;">
+        Seni çok seviyorum ❤️
+        </p>
+    `;
+}
+
+// HAYIR KAÇIYOR + MESAJ VERİYOR
+let messages = [
+    "Emin misin? 🥺",
+    "Bir daha düşün 😢",
+    "Kalbim kırılıyor 💔",
+    "Son şansın 😭",
+    "Lütfen 😔"
+];
+
+function moveButton() {
+    const btn = document.getElementById("noBtn");
+
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+    // random mesaj
+    document.getElementById("messageBox").innerText =
+        messages[Math.floor(Math.random() * messages.length)];
+}
+
+// KALP YAĞMURU
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 3000);
+
+}, 300);
+</script>
+
+</body>
+</html>
